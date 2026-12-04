@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Dataset sumber dipin dengan SHA-256. Jangan biarkan Git mengubah line ending
+# (CRLF -> LF) karena checksum di scripts/prepare-data.mjs akan gagal di CI.
+*.csv -text

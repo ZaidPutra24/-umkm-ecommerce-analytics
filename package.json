@@ -1,0 +1,58 @@
+{
+  "name": "umkm-ecommerce-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "description": "UMKM E-Commerce Consumer Analytics — interactive business intelligence dashboard built on a real 10,000-transaction dataset.",
+  "scripts": {
+    "dev": "next dev",
+    "dev:clean": "npm run clean && next dev",
+    "build": "npm run clean && next build",
+    "prebuild": "npm run data:prepare",
+    "clean": "node -e \"require('node:fs').rmSync('.next',{recursive:true,force:true})\"",
+    "start": "npx --yes serve out",
+    "preview": "npx --yes serve out",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "data:prepare": "node scripts/prepare-data.mjs",
+    "data:validate": "node scripts/prepare-data.mjs --check"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-dropdown-menu": "^2.1.16",
+    "@radix-ui/react-popover": "^1.1.15",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "echarts": "5.6.0",
+    "geist": "^1.9.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "next": "15.5.29",
+    "papaparse": "^5.7.1",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "sonner": "^1.7.4",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.20",
+    "@types/node": "^22.10.0",
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "15.5.29",
+    "postcss": "^8.4.49",
+    "tailwindcss": "3.4.19",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4"
+  }
+}
