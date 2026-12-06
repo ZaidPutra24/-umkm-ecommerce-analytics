@@ -380,6 +380,7 @@ export default function OverviewPage() {
                 centerLabel: platformMetric === "netto" ? "total neto" : "transaksi",
                 valueFormatter:
                   platformMetric === "netto" ? formatCompactCurrency : formatNumber,
+                legendPosition: "bottom",
               })}
               onPointClick={(event) => {
                 if (event.name) toggleFilter("platforms", event.name);

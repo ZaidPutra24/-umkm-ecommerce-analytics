@@ -279,17 +279,39 @@ export function donutOption({
   centerValue,
   centerLabel,
   valueFormatter = formatNumber,
+  legendPosition = "side",
 }: {
   data: { name: string; value: number }[];
   colors?: Record<string, string> | string[];
   centerValue?: string;
   centerLabel?: string;
   valueFormatter?: ValueFormatter;
+  /**
+   * `side` menaruh legenda di kanan (default). `bottom` meratakan legenda di bawah
+   * agar label panjang tidak menimpa donut pada kartu sempit, misalnya "Pangsa platform".
+   */
+  legendPosition?: "side" | "bottom";
 }): EChartsOption {
   const total = data.reduce((sum, item) => sum + item.value, 0);
   const palette = Array.isArray(colors) ? colors : CATEGORICAL_COLORS;
   const colorFor = (name: string, index: number) =>
     Array.isArray(colors) ? palette[index % palette.length] : (colors?.[name] ?? palette[index % palette.length]);
+  const isBottomLegend = legendPosition === "bottom";
+  const legend: EChartsOption["legend"] = isBottomLegend
+    ? {
+        ...LEGEND_STYLE,
+        orient: "horizontal",
+        left: "center",
+        bottom: 0,
+        itemGap: 10,
+      }
+    : {
+        ...LEGEND_STYLE,
+        orient: "vertical",
+        right: 0,
+        top: "middle",
+        itemGap: 10,
+      };
 
   return {
     tooltip: {
@@ -304,19 +326,13 @@ export function donutOption({
         </div>`;
       },
     },
-    legend: {
-      ...LEGEND_STYLE,
-      orient: "vertical",
-      right: 0,
-      top: "middle",
-      itemGap: 10,
-    },
+    legend,
     graphic: centerValue
       ? [
           {
             type: "text",
-            left: "32%",
-            top: "44%",
+            left: isBottomLegend ? "50%" : "32%",
+            top: isBottomLegend ? "34%" : "44%",
             style: {
               text: centerValue,
               align: "center",
@@ -326,8 +342,8 @@ export function donutOption({
           },
           {
             type: "text",
-            left: "32%",
-            top: "54%",
+            left: isBottomLegend ? "50%" : "32%",
+            top: isBottomLegend ? "44%" : "54%",
             style: {
               text: centerLabel ?? "total",
               align: "center",
@@ -340,8 +356,8 @@ export function donutOption({
     series: [
       {
         type: "pie",
-        radius: ["52%", "76%"],
-        center: ["34%", "50%"],
+        radius: isBottomLegend ? ["40%", "62%"] : ["52%", "76%"],
+        center: isBottomLegend ? ["50%", "40%"] : ["34%", "50%"],
         avoidLabelOverlap: true,
         itemStyle: { borderColor: "#FFFFFF", borderWidth: 2 },
         label: { show: false },
