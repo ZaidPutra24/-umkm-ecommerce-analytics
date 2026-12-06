@@ -273,6 +273,43 @@ export function lineOption({
   };
 }
 
+function centeredGraphicText({
+  text,
+  left,
+  top,
+  fill,
+  font,
+}: {
+  text: string;
+  left: string;
+  top: string;
+  fill: string;
+  font: string;
+}) {
+  return {
+    type: "group" as const,
+    left,
+    top,
+    silent: true,
+    // Grup tanpa ukuran: `left` menjadi titik tengah teks, bukan tepi kiri.
+    bounding: "raw" as const,
+    width: 0,
+    height: 0,
+    children: [
+      {
+        type: "text" as const,
+        style: {
+          text,
+          // ECharts graphic memakai properti EC4 `textAlign`; `align` diabaikan.
+          textAlign: "center",
+          fill,
+          font,
+        },
+      },
+    ],
+  };
+}
+
 export function donutOption({
   data,
   colors,
@@ -312,6 +349,24 @@ export function donutOption({
         top: "middle",
         itemGap: 10,
       };
+  const centerGraphic = centerValue
+    ? [
+        centeredGraphicText({
+          text: centerValue,
+          left: isBottomLegend ? "50%" : "34%",
+          top: isBottomLegend ? "34%" : "44%",
+          fill: "#0F172A",
+          font: `600 18px ${CHART_FONT}`,
+        }),
+        centeredGraphicText({
+          text: centerLabel ?? "total",
+          left: isBottomLegend ? "50%" : "34%",
+          top: isBottomLegend ? "44%" : "54%",
+          fill: "#94A3B8",
+          font: `400 10px ${CHART_FONT}`,
+        }),
+      ]
+    : undefined;
 
   return {
     tooltip: {
@@ -327,36 +382,11 @@ export function donutOption({
       },
     },
     legend,
-    graphic: centerValue
-      ? [
-          {
-            type: "text",
-            left: isBottomLegend ? "50%" : "32%",
-            top: isBottomLegend ? "34%" : "44%",
-            style: {
-              text: centerValue,
-              align: "center",
-              fill: "#0F172A",
-              font: `600 18px ${CHART_FONT}`,
-            },
-          },
-          {
-            type: "text",
-            left: isBottomLegend ? "50%" : "32%",
-            top: isBottomLegend ? "44%" : "54%",
-            style: {
-              text: centerLabel ?? "total",
-              align: "center",
-              fill: "#94A3B8",
-              font: `400 10px ${CHART_FONT}`,
-            },
-          },
-        ]
-      : undefined,
+    graphic: centerGraphic,
     series: [
       {
         type: "pie",
-        radius: isBottomLegend ? ["40%", "62%"] : ["52%", "76%"],
+        radius: isBottomLegend ? ["50%", "66%"] : ["52%", "76%"],
         center: isBottomLegend ? ["50%", "40%"] : ["34%", "50%"],
         avoidLabelOverlap: true,
         itemStyle: { borderColor: "#FFFFFF", borderWidth: 2 },
